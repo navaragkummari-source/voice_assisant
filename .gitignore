@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.pyo
+*.egg-info/
+dist/
+build/
+.vite/
+
+# Python virtual environments
+venv/
+.venv/
+env/
+backend/venv/
+
+# Environment
+.env
+.env.local
+.env.production
+backend/.env
+frontend/.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads
+uploads/
+backend/uploads/
+*.wav
+*.mp3
+*.webm
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+mongo_data/
+
+# Generated
+*.pdf
+

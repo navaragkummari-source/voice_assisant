@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-size: 18px;
+}
+
+body {
+  font-family: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Tamil',
+    'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Bengali', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessibility: larger focus rings */
+*:focus-visible {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+/* Pulsing mic animation */
+@keyframes mic-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.mic-recording {
+  animation: mic-pulse 1.5s infinite;
+}
+
+/* Wave animation */
+@keyframes wave-bar {
+  0%, 100% { height: 8px; }
+  50% { height: 32px; }
+}
+
+.wave-bar {
+  animation: wave-bar 0.8s ease-in-out infinite;
+}
+
+.wave-bar:nth-child(2) { animation-delay: 0.1s; }
+.wave-bar:nth-child(3) { animation-delay: 0.2s; }
+.wave-bar:nth-child(4) { animation-delay: 0.3s; }
+.wave-bar:nth-child(5) { animation-delay: 0.4s; }
+
+/* Emergency pulse */
+@keyframes emergency-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.emergency-pulse {
+  animation: emergency-pulse 1s ease-in-out infinite;
+}
+
+/* Large button base */
+@layer components {
+  .btn-civic {
+    @apply min-h-touch-lg px-8 py-4 rounded-2xl font-semibold text-lg transition-all duration-200 
+           active:scale-95 focus-visible:ring-4 focus-visible:ring-offset-2 disabled:opacity-50 
+           disabled:cursor-not-allowed select-none;
+  }
+  .btn-primary {
+    @apply btn-civic bg-navy-600 text-white hover:bg-navy-700 focus-visible:ring-navy-400;
+  }
+  .btn-secondary {
+    @apply btn-civic bg-saffron-500 text-white hover:bg-saffron-600 focus-visible:ring-saffron-400;
+  }
+  .btn-danger {
+    @apply btn-civic bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-400;
+  }
+  .btn-success {
+    @apply btn-civic bg-civic-600 text-white hover:bg-civic-700 focus-visible:ring-civic-400;
+  }
+  .card-civic {
+    @apply bg-white rounded-3xl shadow-lg p-6 border border-gray-100 transition-all duration-200 hover:shadow-xl;
+  }
+}
+
