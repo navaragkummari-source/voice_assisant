@@ -122,7 +122,7 @@ export async function uploadAudio(blob) {
 }
 
 export async function getVoiceResponse(text, language) {
-  const { data } = await api.post('/voice/respond', { text, language });
+  const { data } = await api.post('/voice/respond', { text, target_language: language, language });
   return data;
 }
 

@@ -17,7 +17,8 @@ router = APIRouter(prefix="/api/voice", tags=["Voice"])
 
 class RespondRequest(BaseModel):
     text: str
-    target_language: str
+    target_language: Optional[str] = None
+    language: Optional[str] = None
 
 
 class TranscriptionResponse(BaseModel):
@@ -29,6 +30,8 @@ class TranscriptionResponse(BaseModel):
 class SpeechResponse(BaseModel):
     audio_url: str
     target_language: str
+    text: Optional[str] = None
+    language: Optional[str] = None
 
 
 @router.post(
@@ -91,7 +94,8 @@ async def upload_audio(
 async def respond_with_speech(request: RespondRequest):
     """Accept text and a target language, synthesize speech, and return a URL to
     the generated audio."""
-    logger.info("Speech synthesis requested: target_language=%s, text_length=%d", request.target_language, len(request.text))
+    target_lang = (request.target_language or request.language or "en").strip()
+    logger.info("Speech synthesis requested: target_language=%s, text_length=%d", target_lang, len(request.text))
 
     if not request.text.strip():
         raise HTTPException(
@@ -102,7 +106,7 @@ async def respond_with_speech(request: RespondRequest):
     try:
         import uuid
         from app.config import settings
-        result = await synthesize_speech(request.text, request.target_language)
+        result = await synthesize_speech(request.text, target_lang)
 
         if isinstance(result, bytes) and len(result) > 0:
             ext = "mp3" if result.startswith(b"\xff\xfb") or result.startswith(b"ID3") or len(result) > 2000 else "wav"
@@ -121,7 +125,9 @@ async def respond_with_speech(request: RespondRequest):
 
         return SpeechResponse(
             audio_url=audio_url,
-            target_language=request.target_language,
+            target_language=target_lang,
+            text=request.text,
+            language=target_lang,
         )
     except HTTPException:
         raise

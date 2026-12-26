@@ -252,6 +252,24 @@ voice-civic-assistant/
 
 ---
 
+## 👩‍💻 Developer
+
+**Navarag** — B.Sc. (Honours) Computer Science
+
+---
+
+## 🌐 Cloud Deployment (Access from Any Device over HTTPS)
+
+Mobile browsers require **HTTPS** for microphone, camera (OCR), and GPS access.
+
+### One-Click Deploy on Render
+1. Go to [Render](https://render.com) → **New +** → **Blueprint**.
+2. Connect this repository (`navaragkummari-source/voice_assisant`).
+3. Render automatically reads `render.yaml` and deploys both `voice-civic-backend` and `voice-civic-frontend`, wiring `VITE_API_URL` automatically.
+4. Open the generated `https://...onrender.com/assistant` link on any phone or computer!
+
+---
+
 ## 🤝 Contributing
 
 1. Fork the repository
